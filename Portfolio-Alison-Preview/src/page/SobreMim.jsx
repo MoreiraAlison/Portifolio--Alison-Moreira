@@ -1,7 +1,78 @@
 
-export default function SobreMim(){return <><section className="page">
-<div className="eyebrow">Sobre mim</div><h1>Aprender, criar<br/>e evoluir.</h1>
-<p className="lead">Sou estudante do Ensino Médio Técnico em Informática para Internet da Escola Marista Escola Social Cascavel. Tenho explorado programação e design digital, buscando unir conhecimento técnico, criatividade e atenção à experiência de quem utiliza cada projeto.</p>
-<div className="split"><div className="panel"><h2>O que me interessa</h2><p className="muted">Desenvolvimento web, criação de interfaces, organização visual e soluções digitais para necessidades reais.</p></div><div className="panel"><h2>Como trabalho</h2><p className="muted">Gosto de aprender na prática, testar possibilidades, receber sugestões e melhorar os projetos a cada etapa.</p></div></div>
-<h2 style={{marginTop:42}}>Conhecimentos em desenvolvimento</h2><div>{["HTML","CSS","JavaScript","React","Design de interfaces","Figma"].map(x=><span className="tag" key={x}>{x}</span>)}</div>
-</section><footer>© 2026 Alison Moreira</footer></>}
+import "./SobreMim.css";
+
+export default function SobreMim() {
+  const conhecimentos = [
+    "Design digital",
+    "Identidade visual",
+    "Comunicação",
+    "HTML",
+    "CSS",
+    "JavaScript",
+    "React",
+    "Figma",
+  ];
+
+  return (
+    <>
+      <section className="page sobre-mim">
+        <div className="eyebrow">Sobre mim</div>
+
+        <h1>
+          Criatividade,
+          <br />
+          design e evolução.
+        </h1>
+
+        <p className="lead">
+          Concluí o Ensino Médio Técnico em Informática para
+          Internet no Marista Escola Social Cascavel. Durante
+          essa trajetória, tive a oportunidade de explorar
+          diferentes áreas, desenvolver projetos e descobrir
+          meu interesse cada vez maior pelo design e pela
+          comunicação visual.
+        </p>
+
+        <div className="split">
+          <div className="panel">
+            <h2>O que me interessa</h2>
+
+            <p className="muted">
+              Gosto de explorar a criatividade, desenvolver
+              identidades visuais, pensar na apresentação de
+              ideias e unir design e tecnologia para criar
+              projetos com propósito.
+            </p>
+          </div>
+
+          <div className="panel">
+            <h2>Meus próximos passos</h2>
+
+            <p className="muted">
+              Pretendo cursar Publicidade e Propaganda para
+              aprofundar meus conhecimentos em design,
+              comunicação e criação, ampliando minhas
+              possibilidades profissionais.
+            </p>
+          </div>
+        </div>
+
+        <div className="habilidades">
+          <h2>Conhecimentos e habilidades</h2>
+
+          <div className="habilidades-lista">
+            {conhecimentos.map((item) => (
+              <span className="tag" key={item}>
+                {item}
+              </span>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <footer>
+        © 2026 Alison Moreira • Portfólio
+      </footer>
+    </>
+  );
+}

@@ -1,0 +1,55 @@
+
+.contato .contato-card {
+  max-width: 650px;
+  margin-top: 32px;
+  padding: 30px;
+  background: rgba(255, 255, 255, 0.055);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 18px;
+  transition: border-color 0.3s ease, transform 0.3s ease;
+}
+
+.contato .contato-card:hover {
+  border-color: rgba(228, 91, 91, 0.65);
+  transform: translateY(-4px);
+}
+
+.contato .contato-card h2 {
+  color: #fff;
+  margin: 0 0 22px;
+  font-size: 1.7rem;
+}
+
+.contato .contato-card p {
+  color: #c7b1b1;
+  line-height: 1.8;
+  margin: 12px 0;
+  overflow-wrap: anywhere;
+}
+
+.contato .contato-card a {
+  color: #ff9292;
+  text-decoration: none;
+  transition: color 0.2s ease;
+}
+
+.contato .contato-card a:hover {
+  color: #fff;
+  text-decoration: underline;
+}
+
+@media (max-width: 600px) {
+  .contato .contato-card {
+    padding: 22px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .contato .contato-card {
+    transition: none;
+  }
+
+  .contato .contato-card:hover {
+    transform: none;
+  }
+}

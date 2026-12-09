@@ -1,0 +1,146 @@
+
+.sobre-mim {
+  position: relative;
+  animation: sobreMimEntrada 0.65s ease both;
+}
+
+.sobre-mim h1 {
+  line-height: 1.12;
+  letter-spacing: -1.8px;
+}
+
+.sobre-mim .lead {
+  max-width: 850px;
+  line-height: 1.85;
+}
+
+.sobre-mim .split {
+  margin-top: 42px;
+  gap: 22px;
+}
+
+.sobre-mim .panel {
+  position: relative;
+  overflow: hidden;
+  transition:
+    transform 0.3s ease,
+    border-color 0.3s ease;
+}
+
+.sobre-mim .panel::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 22px;
+  width: 4px;
+  height: 38px;
+  background: #e45b5b;
+  border-radius: 0 5px 5px 0;
+}
+
+.sobre-mim .panel:hover {
+  transform: translateY(-5px);
+  border-color: rgba(228, 91, 91, 0.5);
+}
+
+.sobre-mim .panel h2 {
+  margin-bottom: 12px;
+}
+
+.sobre-mim .muted {
+  line-height: 1.75;
+}
+
+.sobre-mim > h2 {
+  margin-top: 42px;
+  margin-bottom: 20px;
+}
+
+.sobre-mim .tag {
+  display: inline-flex;
+  align-items: center;
+  margin: 5px 7px 5px 0;
+  padding: 9px 15px;
+  border: 1px solid rgba(228, 91, 91, 0.3);
+  border-radius: 30px;
+  background: rgba(228, 91, 91, 0.08);
+  color: #f2cccc;
+  font-size: 0.9rem;
+  transition:
+    background 0.25s ease,
+    transform 0.25s ease,
+    border-color 0.25s ease;
+}
+
+.sobre-mim .tag:hover {
+  background: rgba(228, 91, 91, 0.2);
+  border-color: #e45b5b;
+  transform: translateY(-3px);
+}
+
+@keyframes sobreMimEntrada {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (max-width: 700px) {
+  .sobre-mim .split {
+    margin-top: 28px;
+  }
+
+  .sobre-mim > h2 {
+    margin-top: 32px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sobre-mim {
+    animation: none;
+  }
+
+  .sobre-mim .panel,
+  .sobre-mim .tag {
+    transition: none;
+  }
+}
+
+
+.habilidades {
+  margin-top: 42px;
+}
+
+.habilidades h2 {
+  margin-bottom: 20px;
+}
+
+.habilidades-lista {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.habilidades-lista .tag {
+  transition: background 0.25s ease, transform 0.25s ease;
+}
+
+.habilidades-lista .tag:hover {
+  background: rgba(228, 91, 91, 0.18);
+  transform: translateY(-3px);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .habilidades-lista .tag {
+    transition: none;
+  }
+
+  .habilidades-lista .tag:hover {
+    transform: none;
+  }
+}

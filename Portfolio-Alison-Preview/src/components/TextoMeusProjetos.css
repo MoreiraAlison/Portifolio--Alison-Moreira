@@ -1,6 +1,8 @@
-.texto-meusprojetos    {
-    font-size: 30px;
-    font-weight: 700;
-    color: #ffffff;
 
+.texto-meusprojetos {
+  font-size: clamp(1.5rem, 3vw, 1.875rem);
+  font-weight: 700;
+  color: #ffffff;
+  line-height: 1.3;
+  margin: 0 0 18px;
 }

@@ -1,0 +1,155 @@
+
+.hero {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+}
+
+.hero::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  width: 360px;
+  height: 360px;
+  top: 20px;
+  right: -170px;
+  border-radius: 50%;
+  background: radial-gradient(
+    circle,
+    rgba(228, 91, 91, 0.16),
+    transparent 70%
+  );
+  pointer-events: none;
+}
+
+.hero > .eyebrow,
+.hero > h1,
+.hero > .lead,
+.hero > .actions {
+  animation: entradaPrincipal 0.7s ease both;
+}
+
+.hero > h1 {
+  animation-delay: 0.1s;
+}
+
+.hero > .lead {
+  animation-delay: 0.2s;
+}
+
+.hero > .actions {
+  animation-delay: 0.3s;
+}
+
+.hero .split {
+  margin-top: 65px;
+}
+
+.hero .panel {
+  position: relative;
+  overflow: hidden;
+  min-height: 205px;
+  transition:
+    transform 0.3s ease,
+    border-color 0.3s ease,
+    background 0.3s ease;
+}
+
+.hero .panel::before {
+  content: "";
+  position: absolute;
+  width: 4px;
+  height: 42px;
+  left: 0;
+  top: 26px;
+  background: #e45b5b;
+  border-radius: 0 5px 5px 0;
+}
+
+.hero .panel:hover {
+  transform: translateY(-6px);
+  border-color: rgba(228, 91, 91, 0.55);
+  background: rgba(255, 255, 255, 0.075);
+}
+
+.hero .panel .eyebrow {
+  margin-bottom: 15px;
+}
+
+.hero .panel h2 {
+  font-size: 1.55rem;
+  letter-spacing: -0.5px;
+}
+
+.hero .panel p {
+  margin-bottom: 18px;
+}
+
+.hero .panel a {
+  display: inline-block;
+  text-decoration: none;
+  transition: color 0.2s ease;
+}
+
+.hero .panel a:hover {
+  color: #ffb0b0 !important;
+}
+
+@keyframes entradaPrincipal {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (max-width: 700px) {
+  .hero .split {
+    margin-top: 42px;
+  }
+
+  .hero .panel {
+    min-height: auto;
+  }
+
+  .hero > .actions {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .hero > .actions .btn {
+    width: 100%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero > .eyebrow,
+  .hero > h1,
+  .hero > .lead,
+  .hero > .actions {
+    animation: none;
+  }
+
+  .hero .panel,
+  .hero .panel a {
+    transition: none;
+  }
+}
+
+
+.project-link {
+  color: #ff9999;
+  font-weight: 700;
+  text-decoration: none;
+  transition: color 0.2s ease, transform 0.2s ease;
+  display: inline-block;
+}
+
+.project-link:hover {
+  color: #fff;
+  transform: translateX(4px);
+}

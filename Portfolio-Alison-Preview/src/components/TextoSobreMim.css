@@ -1,5 +1,15 @@
+
 .texto-sobremim {
-    font-size: 20px;
-    font-weight: 700;
-    color: #ffffff;
+  font-size: clamp(1rem, 2vw, 1.2rem);
+  font-weight: 500;
+  line-height: 1.8;
+  color: #ffffff;
+  max-width: 720px;
+  margin: 0 0 24px;
+}
+
+@media (max-width: 600px) {
+  .texto-sobremim {
+    line-height: 1.65;
+  }
 }

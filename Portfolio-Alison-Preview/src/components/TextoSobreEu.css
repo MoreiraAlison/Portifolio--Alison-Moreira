@@ -1,6 +1,8 @@
-.texto-sobreeu {
-    font-size: 50px;
-    font-weight: 700;
-    color: #daa3a3;
 
+.texto-sobreeu {
+  font-size: clamp(2rem, 5vw, 3.125rem);
+  font-weight: 700;
+  color: #daa3a3;
+  line-height: 1.2;
+  margin: 0 0 20px;
 }

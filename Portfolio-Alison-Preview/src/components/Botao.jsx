@@ -1,9 +1,11 @@
+
 export default function Botao({ texto, funcaoClick }) {
-    
-    return (
-        <button onClick={funcaoClick}>
-     
-            {texto}
-        </button>
-    );
+  return (
+    <button
+      type="button"
+      onClick={funcaoClick}
+    >
+      {texto}
+    </button>
+  );
 }
