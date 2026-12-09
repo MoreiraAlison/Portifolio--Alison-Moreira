@@ -6,7 +6,7 @@ const projetos = [
   {
     title: "Agende+",
     desc: "Sistema de agendamento de atendimentos escolares. Projeto integrador desenvolvido entre 2025 e 2026.",
-    img: "/agendamento.png",
+    img: "/logoAgende.png",
     to: "/projetos/agende-mais",
     label: "Projeto em destaque",
   },

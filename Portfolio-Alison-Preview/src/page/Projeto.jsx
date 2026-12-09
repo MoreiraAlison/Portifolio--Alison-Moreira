@@ -7,7 +7,6 @@ const projetos = {
     sub: "Projeto Integrador • 2025—2026",
     intro:
       "Uma plataforma de agendamento de atendimentos para aproximar alunos, responsáveis e profissionais da comunidade escolar, facilitando a organização dos encontros.",
-    image: "/logoAgende.png",
     year25: "2025 — Protótipo",
     desc25:
       "A primeira etapa foi a concepção da ideia e a criação de um protótipo navegável. Essa versão ajudou a visualizar o fluxo de agendamento e a estrutura inicial da solução.",
@@ -48,8 +47,14 @@ export default function Projeto({ tipo }) {
 
   return (
     <>
-      <section className="page projeto-detalhe">
-        <Link to="/projetos" className="voltar-projetos">
+      <section className="page">
+        <Link
+          to="/projetos"
+          style={{
+            color: "#ff9999",
+            textDecoration: "none",
+          }}
+        >
           ← Voltar aos projetos
         </Link>
 
@@ -58,15 +63,6 @@ export default function Projeto({ tipo }) {
         </div>
 
         <h1>{projeto.title}</h1>
-
-        {tipo === "agende" && (
-          <div className="projeto-capa">
-            <img
-              src={projeto.image}
-              alt="Logo do projeto Agende+"
-            />
-          </div>
-        )}
 
         <p className="lead">{projeto.intro}</p>
 
@@ -84,7 +80,7 @@ export default function Projeto({ tipo }) {
                   className="btn outline"
                   href={projeto.prototype}
                   target="_blank"
-                  rel="noopener noreferrer"
+                  rel="noreferrer"
                 >
                   Ver protótipo de 2025 ↗
                 </a>
@@ -102,7 +98,7 @@ export default function Projeto({ tipo }) {
                     className="btn"
                     href={projeto.site}
                     target="_blank"
-                    rel="noopener noreferrer"
+                    rel="noreferrer"
                   >
                     Acessar sistema ↗
                   </a>
@@ -111,7 +107,7 @@ export default function Projeto({ tipo }) {
                     className="btn outline"
                     href={projeto.video}
                     target="_blank"
-                    rel="noopener noreferrer"
+                    rel="noreferrer"
                   >
                     Assistir apresentação ▶
                   </a>
@@ -154,7 +150,7 @@ export default function Projeto({ tipo }) {
               className="btn"
               href={projeto.link}
               target="_blank"
-              rel="noopener noreferrer"
+              rel="noreferrer"
             >
               Ver protótipo ↗
             </a>
