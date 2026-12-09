@@ -10,29 +10,40 @@ export default function Principal() {
           Portfólio • Design • Tecnologia • Criatividade
         </div>
 
-        <h1>
-          Olá, eu sou
-          <br />
-          <span style={{ color: "#ff8585" }}>
-            Alison Moreira.
-          </span>
-        </h1>
+        <div className="hero-main">
+          <div className="hero-intro">
+            <h1>
+              Olá, eu sou
+              <br />
+              <span style={{ color: "#ff8585" }}>
+                Alison Moreira.
+              </span>
+            </h1>
 
-        <p className="lead">
-          Tenho interesse em design, comunicação e tecnologia.
-          Gosto de transformar ideias em projetos criativos,
-          explorando a união entre identidade visual, organização
-          e experiências digitais.
-        </p>
+            <p className="lead">
+              Tenho interesse em design, comunicação e tecnologia.
+              Gosto de transformar ideias em projetos criativos,
+              explorando a união entre identidade visual, organização
+              e experiências digitais.
+            </p>
 
-        <div className="actions">
-          <Link className="btn" to="/projetos">
-            Explorar projetos ↗
-          </Link>
+            <div className="actions">
+              <Link className="btn" to="/projetos">
+                Explorar projetos ↗
+              </Link>
 
-          <Link className="btn outline" to="/sobre">
-            Conhecer minha trajetória
-          </Link>
+              <Link className="btn outline" to="/sobre">
+                Conhecer minha trajetória
+              </Link>
+            </div>
+          </div>
+
+          <div className="hero-photo">
+            <img
+              src="/alison.png"
+              alt="Foto de perfil de Alison Moreira"
+            />
+          </div>
         </div>
 
         <div className="split">
