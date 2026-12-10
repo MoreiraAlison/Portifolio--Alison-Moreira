@@ -1,12 +1,12 @@
+
 import { Link } from "react-router-dom";
-import "./principal.css";
 
 export default function Principal() {
   return (
     <>
       <section className="page hero">
         <div className="eyebrow">
-          Portfólio • Design • Tecnologia • Criatividade
+          ✦ Portfólio • Design • Tecnologia • Criatividade
         </div>
 
         <div className="hero-main">
@@ -37,16 +37,32 @@ export default function Principal() {
             </div>
           </div>
 
-          <div className="hero-photo">
-            <img
-              src="/alison.png"
-              alt="Foto de perfil de Alison Moreira"
-            />
+          <div className="hero-photo-area">
+            <span className="decor decor-one">✦</span>
+            <span className="decor decor-two">✧</span>
+
+            <div className="hero-photo">
+              <img
+                src="/alison.png"
+                alt="Foto de perfil de Alison Moreira"
+              />
+            </div>
+
+            <span className="photo-caption">
+              DESIGN & CRIATIVIDADE
+            </span>
           </div>
+        </div>
+
+        <div className="hero-interests">
+          <span>✳ Criatividade</span>
+          <span>◇ Identidade visual</span>
+          <span>⌘ Tecnologia</span>
         </div>
 
         <div className="split">
           <div className="panel">
+            <div className="panel-icon">✳</div>
             <div className="eyebrow">Interesses</div>
 
             <h2>Design e comunicação</h2>
@@ -59,6 +75,7 @@ export default function Principal() {
           </div>
 
           <div className="panel">
+            <div className="panel-icon">✧</div>
             <div className="eyebrow">Projeto em destaque</div>
 
             <h2>Agende+</h2>
