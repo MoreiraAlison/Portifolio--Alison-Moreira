@@ -26,14 +26,73 @@ body {
     #240b0d 48%
   );
   color: #f5eeee;
+  overflow-x: hidden;
+}
+
+/* Elementos decorativos que aparecem pelo site inteiro */
+body::before,
+body::after {
+  position: fixed;
+  z-index: 0;
+  pointer-events: none;
+  color: rgba(255, 146, 146, 0.16);
+  font-size: 25px;
+  animation: floating-decoration 7s ease-in-out infinite;
+}
+
+body::before {
+  content: "✦";
+  top: 23%;
+  left: 3%;
+}
+
+body::after {
+  content: "✧";
+  right: 4%;
+  bottom: 20%;
+  font-size: 32px;
+  animation-delay: -3s;
+}
+
+#root {
+  position: relative;
+  z-index: 1;
+}
+
+@keyframes floating-decoration {
+  0%, 100% {
+    transform: translateY(0) rotate(0deg);
+    opacity: 0.45;
+  }
+
+  50% {
+    transform: translateY(-16px) rotate(15deg);
+    opacity: 1;
+  }
 }
 
 a {
   color: inherit;
+  transition: color 0.25s ease;
 }
 
 button {
   font: inherit;
+}
+
+button,
+a {
+  -webkit-tap-highlight-color: transparent;
+}
+
+:focus-visible {
+  outline: 2px solid #ff9292;
+  outline-offset: 4px;
+}
+
+::selection {
+  color: #fff;
+  background: #a83d49;
 }
 
 .app-main {
@@ -92,6 +151,7 @@ button {
   line-height: 1.75;
 }
 
+/* Botões */
 .btn {
   display: inline-flex;
   align-items: center;
@@ -116,6 +176,10 @@ button {
   box-shadow: 0 8px 22px rgba(217, 71, 71, 0.2);
 }
 
+.btn:active {
+  transform: translateY(-1px) scale(0.98);
+}
+
 .btn.outline {
   background: transparent;
   border-color: #a85b5b;
@@ -132,6 +196,7 @@ button {
   margin-top: 28px;
 }
 
+/* Cartões */
 .panel {
   background: rgba(255, 255, 255, 0.055);
   border: 1px solid rgba(255, 255, 255, 0.11);
@@ -140,12 +205,15 @@ button {
   transition:
     border-color 0.25s ease,
     transform 0.25s ease,
-    background 0.25s ease;
+    background 0.25s ease,
+    box-shadow 0.25s ease;
 }
 
 .panel:hover {
   border-color: rgba(255, 146, 146, 0.35);
   background: rgba(255, 255, 255, 0.075);
+  transform: translateY(-4px);
+  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.12);
 }
 
 .grid {
@@ -202,11 +270,14 @@ button {
   color: #ff9999;
   font-weight: 700;
   text-decoration: none;
-  transition: color 0.2s ease;
+  transition:
+    color 0.2s ease,
+    letter-spacing 0.2s ease;
 }
 
 .project-card a:hover {
   color: #fff;
+  letter-spacing: 0.3px;
 }
 
 .split {
@@ -224,8 +295,19 @@ button {
   color: #ffc0c0;
   font-size: 0.82rem;
   margin: 4px 5px 4px 0;
+  transition:
+    background 0.25s ease,
+    border-color 0.25s ease,
+    transform 0.25s ease;
 }
 
+.tag:hover {
+  background: rgba(255, 146, 146, 0.1);
+  border-color: #ff9292;
+  transform: translateY(-2px);
+}
+
+/* Rodapé */
 footer {
   text-align: center;
   padding: 25px;
@@ -251,14 +333,26 @@ footer {
   .project-card img {
     height: 190px;
   }
+
+  body::before {
+    left: 1%;
+    font-size: 19px;
+  }
+
+  body::after {
+    right: 2%;
+    font-size: 24px;
+  }
 }
 
+/* Acessibilidade: respeita quem prefere menos animações */
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,
   *::after {
     scroll-behavior: auto !important;
     animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
   }
 }
