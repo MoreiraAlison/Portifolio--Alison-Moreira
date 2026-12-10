@@ -29,15 +29,15 @@ body {
   overflow-x: hidden;
 }
 
-/* Elementos decorativos que aparecem pelo site inteiro */
+/* DECORAÇÕES DISCRETAS */
 body::before,
 body::after {
   position: fixed;
   z-index: 0;
   pointer-events: none;
-  color: rgba(255, 146, 146, 0.16);
+  color: rgba(255, 146, 146, 0.12);
   font-size: 25px;
-  animation: floating-decoration 7s ease-in-out infinite;
+  animation: floating-decoration 9s ease-in-out infinite;
 }
 
 body::before {
@@ -51,7 +51,7 @@ body::after {
   right: 4%;
   bottom: 20%;
   font-size: 32px;
-  animation-delay: -3s;
+  animation-delay: -4s;
 }
 
 #root {
@@ -62,15 +62,16 @@ body::after {
 @keyframes floating-decoration {
   0%, 100% {
     transform: translateY(0) rotate(0deg);
-    opacity: 0.45;
+    opacity: 0.35;
   }
 
   50% {
-    transform: translateY(-16px) rotate(15deg);
-    opacity: 1;
+    transform: translateY(-12px) rotate(12deg);
+    opacity: 0.8;
   }
 }
 
+/* LINKS E BOTÕES */
 a {
   color: inherit;
   transition: color 0.25s ease;
@@ -95,6 +96,7 @@ a {
   background: #a83d49;
 }
 
+/* ESTRUTURA */
 .app-main {
   min-height: calc(100vh - 65px);
 }
@@ -104,13 +106,13 @@ a {
   margin: 0 auto;
   padding: 76px 0 90px;
   min-height: calc(100vh - 65px);
-  animation: page-enter 0.55s ease both;
+  animation: page-enter 0.65s cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 
 @keyframes page-enter {
   from {
     opacity: 0;
-    transform: translateY(14px);
+    transform: translateY(16px);
   }
 
   to {
@@ -119,6 +121,40 @@ a {
   }
 }
 
+/* TRANSIÇÕES ENTRE PÁGINAS */
+::view-transition-old(page-content) {
+  animation: page-exit 0.28s ease both;
+}
+
+::view-transition-new(page-content) {
+  animation: page-enter-slide 0.55s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@keyframes page-exit {
+  from {
+    opacity: 1;
+    transform: translateX(0);
+  }
+
+  to {
+    opacity: 0;
+    transform: translateX(-24px);
+  }
+}
+
+@keyframes page-enter-slide {
+  from {
+    opacity: 0;
+    transform: translateX(28px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+/* TEXTOS */
 .eyebrow {
   color: #ff9292;
   text-transform: uppercase;
@@ -151,7 +187,7 @@ a {
   line-height: 1.75;
 }
 
-/* Botões */
+/* BOTÕES */
 .btn {
   display: inline-flex;
   align-items: center;
@@ -196,7 +232,7 @@ a {
   margin-top: 28px;
 }
 
-/* Cartões */
+/* CARTÕES */
 .panel {
   background: rgba(255, 255, 255, 0.055);
   border: 1px solid rgba(255, 255, 255, 0.11);
@@ -204,9 +240,9 @@ a {
   padding: 26px;
   transition:
     border-color 0.25s ease,
-    transform 0.25s ease,
+    transform 0.3s ease,
     background 0.25s ease,
-    box-shadow 0.25s ease;
+    box-shadow 0.3s ease;
 }
 
 .panel:hover {
@@ -228,9 +264,9 @@ a {
   border: 1px solid rgba(255, 255, 255, 0.12);
   border-radius: 15px;
   transition:
-    transform 0.3s ease,
+    transform 0.35s ease,
     border-color 0.3s ease,
-    box-shadow 0.3s ease;
+    box-shadow 0.35s ease;
 }
 
 .project-card:hover {
@@ -244,11 +280,11 @@ a {
   height: 220px;
   object-fit: cover;
   background: #3b1518;
-  transition: transform 0.4s ease;
+  transition: transform 0.5s ease;
 }
 
 .project-card:hover img {
-  transform: scale(1.025);
+  transform: scale(1.035);
 }
 
 .project-card-content {
@@ -307,7 +343,7 @@ a {
   transform: translateY(-2px);
 }
 
-/* Rodapé */
+/* RODAPÉ */
 footer {
   text-align: center;
   padding: 25px;
@@ -316,6 +352,7 @@ footer {
   font-size: 0.85rem;
 }
 
+/* RESPONSIVIDADE */
 @media (max-width: 700px) {
   .page {
     padding: 55px 0;
@@ -345,7 +382,7 @@ footer {
   }
 }
 
-/* Acessibilidade: respeita quem prefere menos animações */
+/* ACESSIBILIDADE */
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,
@@ -354,5 +391,10 @@ footer {
     animation-duration: 0.01ms !important;
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
+  }
+
+  ::view-transition-old(page-content),
+  ::view-transition-new(page-content) {
+    animation: none !important;
   }
 }
