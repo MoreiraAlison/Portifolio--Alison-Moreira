@@ -1,5 +1,6 @@
 
 import { Link } from "react-router-dom";
+import "./principal.css";
 
 export default function Principal() {
   return (
