@@ -53,9 +53,8 @@
 
 /* FOTO DE PERFIL */
 .hero-photo-area {
-  width: 120px;
-  height: auto;
-  min-width: 120px;
+  width: 160px;
+  min-width: 160px;
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -64,12 +63,12 @@
 }
 
 .hero-photo {
-  width: 100px;
-  height: 100px;
-  min-width: 100px;
-  min-height: 100px;
-  max-width: 100px;
-  max-height: 100px;
+  width: 140px;
+  height: 140px;
+  min-width: 140px;
+  min-height: 140px;
+  max-width: 140px;
+  max-height: 140px;
   border-radius: 50%;
   overflow: hidden;
   flex-shrink: 0;
@@ -247,7 +246,7 @@ footer {
 /* TABLETS */
 @media (max-width: 850px) {
   .hero-main {
-    grid-template-columns: minmax(0, 1fr) 140px;
+    grid-template-columns: minmax(0, 1fr) 160px;
     gap: 20px;
   }
 
@@ -263,7 +262,7 @@ footer {
 /* CELULARES */
 @media (max-width: 600px) {
   .hero-main {
-    grid-template-columns: minmax(0, 1fr) 85px;
+    grid-template-columns: minmax(0, 1fr) 115px;
     align-items: center;
     gap: 8px;
   }
@@ -283,18 +282,18 @@ footer {
   }
 
   .hero-photo-area {
-    width: 85px;
-    min-width: 85px;
+    width: 115px;
+    min-width: 115px;
     justify-self: end;
   }
 
   .hero-photo {
-    width: 75px;
-    height: 75px;
-    min-width: 75px;
-    min-height: 75px;
-    max-width: 75px;
-    max-height: 75px;
+    width: 105px;
+    height: 105px;
+    min-width: 105px;
+    min-height: 105px;
+    max-width: 105px;
+    max-height: 105px;
   }
 
   .photo-caption {
