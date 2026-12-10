@@ -1,18 +1,13 @@
 
-/* ==============================
-   PÁGINA INICIAL
-============================== */
-
+/* ANIMAÇÃO DA PÁGINA */
 .hero {
-  width: 100%;
-  animation: entradaPrincipal 0.7s ease both;
-  position: relative;
+  animation: entrada 0.7s ease both;
 }
 
-@keyframes entradaPrincipal {
+@keyframes entrada {
   from {
     opacity: 0;
-    transform: translateY(15px);
+    transform: translateY(12px);
   }
 
   to {
@@ -21,15 +16,13 @@
   }
 }
 
-/* ==============================
-   APRESENTAÇÃO
-============================== */
-
+/* APRESENTAÇÃO PRINCIPAL */
 .hero-main {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) 250px;
+  grid-template-columns: minmax(0, 1fr) 180px;
   align-items: center;
-  gap: 55px;
+  gap: 35px;
+  margin-top: 28px;
 }
 
 .hero-intro {
@@ -38,354 +31,325 @@
 
 .hero .eyebrow {
   color: #ff8585;
-  font-size: 0.78rem;
+  font-size: 12px;
   font-weight: 700;
   letter-spacing: 2px;
-  margin-bottom: 18px;
+  text-transform: uppercase;
 }
 
 .hero h1 {
-  color: #fff;
-  font-size: clamp(2.5rem, 6vw, 4.5rem);
+  font-size: clamp(38px, 5vw, 64px);
   line-height: 1.08;
-  font-weight: 900;
-  margin: 0 0 22px;
+  margin: 18px 0;
+  letter-spacing: -2px;
 }
 
 .hero .lead {
-  color: #d8caca;
-  font-size: 1.08rem;
-  line-height: 1.8;
   max-width: 650px;
-  margin-bottom: 28px;
+  color: #bcbcc7;
+  font-size: 16px;
+  line-height: 1.8;
 }
 
 /* FOTO DE PERFIL */
 .hero-photo-area {
-  width: 160px !important;
-  height: 180px !important;
-  min-width: 160px !important;
+  width: 120px;
+  height: auto;
+  min-width: 120px;
   display: flex;
   flex-direction: column;
   align-items: center;
-  justify-content: center;
   justify-self: center;
+  position: relative;
 }
 
 .hero-photo {
-  width: 135px !important;
-  height: 135px !important;
-  min-width: 135px !important;
-  min-height: 135px !important;
-  max-width: 135px !important;
-  max-height: 135px !important;
-  border-radius: 50% !important;
-  overflow: hidden !important;
-  flex-shrink: 0 !important;
+  width: 100px;
+  height: 100px;
+  min-width: 100px;
+  min-height: 100px;
+  max-width: 100px;
+  max-height: 100px;
+  border-radius: 50%;
+  overflow: hidden;
+  flex-shrink: 0;
+  border: 2px solid rgba(255, 133, 133, 0.65);
+  box-shadow: 0 0 25px rgba(255, 133, 133, 0.12);
 }
 
 .hero-photo img {
   display: block;
-  width: 100% !important;
-  height: 100% !important;
-  max-width: 100% !important;
-  max-height: 100% !important;
-  object-fit: cover !important;
-  border-radius: 50% !important;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 50%;
 }
 
-/* CELULAR */
-@media (max-width: 600px) {
-  .hero-photo-area {
-    width: 105px !important;
-    height: 125px !important;
-    min-width: 105px !important;
-    justify-self: end;
+.photo-caption {
+  margin-top: 10px;
+  color: #ff8585;
+  font-size: 8px;
+  font-weight: 700;
+  letter-spacing: 1.5px;
+  text-align: center;
+  white-space: nowrap;
+}
+
+/* DETALHES DECORATIVOS */
+.decor {
+  position: absolute;
+  color: #ff8585;
+  pointer-events: none;
+}
+
+.decor-one {
+  top: -12px;
+  right: 0;
+  font-size: 23px;
+  animation: brilho 3s ease-in-out infinite;
+}
+
+.decor-two {
+  bottom: 28px;
+  left: -12px;
+  font-size: 19px;
+  animation: brilho 3s ease-in-out infinite 1s;
+}
+
+@keyframes brilho {
+  0%, 100% {
+    opacity: 0.5;
+    transform: scale(1);
   }
 
-  .hero-photo {
-    width: 90px !important;
-    height: 90px !important;
-    min-width: 90px !important;
-    min-height: 90px !important;
-    max-width: 90px !important;
-    max-height: 90px !important;
-  }
-
-  .photo-caption {
-    font-size: 7px !important;
-    text-align: center;
+  50% {
+    opacity: 1;
+    transform: scale(1.2);
   }
 }
-/* ==============================
-   INTERESSES
-============================== */
 
-.hero-interests {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 13px;
-  margin-top: 28px;
-}
-
-.hero-interests span {
-  color: #d8caca;
-  font-size: 0.82rem;
-  padding: 9px 15px;
-  border: 1px solid rgba(255, 133, 133, 0.2);
-  border-radius: 30px;
-  background: rgba(255, 133, 133, 0.045);
-  transition: 0.25s ease;
-}
-
-.hero-interests span:hover {
-  color: #ff9999;
-  border-color: rgba(255, 133, 133, 0.6);
-  transform: translateY(-3px);
-}
-
-/* ==============================
-   BOTÕES
-============================== */
-
+/* BOTÕES */
 .hero .actions {
   display: flex;
   flex-wrap: wrap;
-  align-items: center;
-  gap: 14px;
-  margin-top: 25px;
+  gap: 12px;
+  margin-top: 28px;
 }
 
 .hero .btn {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  padding: 13px 21px;
+  padding: 12px 20px;
   border-radius: 9px;
-  background: #e45b5b;
-  border: 1px solid #e45b5b;
-  color: #fff;
+  background: #ff8585;
+  color: #17171d;
   text-decoration: none;
-  font-size: 0.92rem;
+  font-size: 13px;
   font-weight: 700;
   transition: 0.25s ease;
 }
 
 .hero .btn:hover {
-  background: #ff8585;
-  border-color: #ff8585;
   transform: translateY(-3px);
-  box-shadow: 0 7px 20px rgba(228, 91, 91, 0.2);
+  box-shadow: 0 8px 22px rgba(255, 133, 133, 0.2);
 }
 
 .hero .btn.outline {
   background: transparent;
-  border-color: rgba(255, 133, 133, 0.55);
-  color: #ff9999;
+  color: #f2f2f5;
+  border: 1px solid rgba(255, 255, 255, 0.2);
 }
 
 .hero .btn.outline:hover {
-  background: rgba(228, 91, 91, 0.12);
   border-color: #ff8585;
+  color: #ff8585;
 }
 
-/* ==============================
-   CARDS
-============================== */
+/* INTERESSES */
+.hero-interests {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin: 30px 0 42px;
+}
 
+.hero-interests span {
+  padding: 8px 13px;
+  border: 1px solid rgba(255, 133, 133, 0.2);
+  border-radius: 30px;
+  color: #d6d6df;
+  background: rgba(255, 255, 255, 0.025);
+  font-size: 12px;
+}
+
+/* CARDS */
 .hero .split {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 24px;
-  margin-top: 40px;
+  gap: 22px;
+  margin-top: 30px;
 }
 
 .hero .panel {
   position: relative;
-  padding: 27px;
-  background: rgba(255, 255, 255, 0.035);
+  padding: 26px;
   border: 1px solid rgba(255, 255, 255, 0.1);
   border-radius: 16px;
-  transition: 0.3s ease;
+  background: rgba(255, 255, 255, 0.035);
+  transition: transform 0.25s ease, border-color 0.25s ease;
 }
 
 .hero .panel:hover {
-  transform: translateY(-5px);
-  border-color: rgba(228, 91, 91, 0.45);
-  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.18);
+  transform: translateY(-4px);
+  border-color: rgba(255, 133, 133, 0.4);
 }
 
 .panel-icon {
-  width: 38px;
-  height: 38px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
+  margin-bottom: 16px;
   color: #ff8585;
-  font-size: 1.3rem;
-  background: rgba(228, 91, 91, 0.1);
-  border-radius: 10px;
-  margin-bottom: 18px;
-}
-
-.hero .panel .eyebrow {
-  margin-bottom: 12px;
+  font-size: 23px;
 }
 
 .hero .panel h2 {
-  color: #fff;
-  font-size: 1.4rem;
-  margin: 0 0 13px;
+  margin: 12px 0;
+  font-size: 22px;
 }
 
 .hero .muted {
-  color: #c9baba;
-  font-size: 0.96rem;
+  color: #aaaab6;
+  font-size: 14px;
   line-height: 1.7;
-  margin: 0;
 }
-
-/* Link do projeto */
 
 .project-link {
   display: inline-block;
-  margin-top: 18px;
-  color: #ff9999;
+  margin-top: 14px;
+  color: #ff8585;
+  font-size: 13px;
   font-weight: 700;
   text-decoration: none;
   transition: 0.2s ease;
 }
 
 .project-link:hover {
-  color: #fff;
   transform: translateX(4px);
 }
 
-/* ==============================
-   RESPONSIVIDADE
-============================== */
+/* RODAPÉ */
+footer {
+  padding: 28px 15px;
+  color: #858590;
+  text-align: center;
+  font-size: 12px;
+}
 
+/* TABLETS */
 @media (max-width: 850px) {
   .hero-main {
-    grid-template-columns: minmax(0, 1fr) 190px;
-    gap: 25px;
+    grid-template-columns: minmax(0, 1fr) 140px;
+    gap: 20px;
   }
 
-  .hero-photo-area {
-    width: 190px;
+  .hero .split {
+    gap: 15px;
   }
 
-  .hero-photo {
-    width: 155px;
-    height: 155px;
+  .hero .panel {
+    padding: 21px;
   }
 }
 
+/* CELULARES */
 @media (max-width: 600px) {
   .hero-main {
-    grid-template-columns: minmax(0, 1fr) 125px;
+    grid-template-columns: minmax(0, 1fr) 85px;
     align-items: center;
-    gap: 12px;
+    gap: 8px;
+  }
+
+  .hero-intro {
+    min-width: 0;
+  }
+
+  .hero h1 {
+    font-size: clamp(30px, 8vw, 40px);
+    letter-spacing: -1.5px;
+  }
+
+  .hero .lead {
+    font-size: 14px;
+    line-height: 1.7;
   }
 
   .hero-photo-area {
-    width: 125px;
-    height: 160px;
+    width: 85px;
+    min-width: 85px;
     justify-self: end;
   }
 
   .hero-photo {
-    width: 115px;
-    height: 115px;
+    width: 75px;
+    height: 75px;
+    min-width: 75px;
+    min-height: 75px;
+    max-width: 75px;
+    max-height: 75px;
   }
 
   .photo-caption {
-    font-size: 0.48rem;
-    letter-spacing: 1px;
-    text-align: center;
+    font-size: 7px;
+    letter-spacing: 0.7px;
   }
 
   .decor-one {
-    top: 5px;
-    right: 0;
-    font-size: 22px;
+    right: -2px;
+    top: -10px;
+    font-size: 17px;
   }
 
   .decor-two {
-    bottom: 37px;
-    left: 0;
-    font-size: 18px;
-  }
-
-  .hero h1 {
-    font-size: clamp(1.9rem, 7vw, 2.6rem);
-  }
-
-  .hero .lead {
-    font-size: 0.9rem;
-    line-height: 1.65;
-  }
-
-  .hero .eyebrow {
-    font-size: 0.65rem;
-    letter-spacing: 1px;
+    left: -5px;
+    font-size: 15px;
   }
 
   .hero .actions {
-    align-items: flex-start;
     flex-direction: column;
+    align-items: stretch;
   }
 
-  .hero .actions .btn {
+  .hero .btn {
     width: 100%;
     box-sizing: border-box;
-    font-size: 0.82rem;
-    padding: 12px 10px;
+    text-align: center;
   }
 
   .hero-interests {
-    gap: 8px;
-    margin-top: 22px;
+    gap: 7px;
+    margin: 25px 0 32px;
   }
 
   .hero-interests span {
-    font-size: 0.72rem;
-    padding: 8px 11px;
+    font-size: 10px;
+    padding: 7px 10px;
   }
 
   .hero .split {
     grid-template-columns: 1fr;
-    gap: 17px;
-    margin-top: 30px;
   }
 
   .hero .panel {
-    padding: 22px;
+    padding: 21px;
   }
 }
 
-/* ==============================
-   ACESSIBILIDADE
-============================== */
-
+/* ACESSIBILIDADE */
 @media (prefers-reduced-motion: reduce) {
   .hero,
-  .hero-photo,
-  .decor {
-    animation: none;
-  }
-
-  .hero .btn,
+  .decor,
   .hero .panel,
-  .hero-interests span,
-  .project-link {
+  .hero .btn {
+    animation: none;
     transition: none;
-  }
-
-  .hero .btn:hover,
-  .hero .panel:hover,
-  .hero-interests span:hover,
-  .project-link:hover {
-    transform: none;
   }
 }
