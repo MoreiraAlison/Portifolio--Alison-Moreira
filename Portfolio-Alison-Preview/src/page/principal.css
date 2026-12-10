@@ -60,14 +60,11 @@
   margin-bottom: 28px;
 }
 
-/* ==============================
-   FOTO DE PERFIL
-============================== */
-
+/* FOTO DE PERFIL */
 .hero-photo-area {
-  position: relative;
-  width: 230px;
-  height: 260px;
+  width: 160px !important;
+  height: 180px !important;
+  min-width: 160px !important;
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -76,80 +73,50 @@
 }
 
 .hero-photo {
-  width: 190px;
-  height: 190px;
-  border-radius: 50%;
-  overflow: hidden;
-  border: 3px solid rgba(255, 133, 133, 0.8);
-  box-shadow:
-    0 0 0 9px rgba(228, 91, 91, 0.06),
-    0 12px 35px rgba(228, 91, 91, 0.18);
-  animation: fotoEntrada 0.9s ease both;
+  width: 135px !important;
+  height: 135px !important;
+  min-width: 135px !important;
+  min-height: 135px !important;
+  max-width: 135px !important;
+  max-height: 135px !important;
+  border-radius: 50% !important;
+  overflow: hidden !important;
+  flex-shrink: 0 !important;
 }
 
 .hero-photo img {
-  width: 100%;
-  height: 100%;
   display: block;
-  object-fit: cover;
-  object-position: center;
-  border-radius: 50%;
+  width: 100% !important;
+  height: 100% !important;
+  max-width: 100% !important;
+  max-height: 100% !important;
+  object-fit: cover !important;
+  border-radius: 50% !important;
 }
 
-@keyframes fotoEntrada {
-  from {
-    opacity: 0;
-    transform: scale(0.9);
+/* CELULAR */
+@media (max-width: 600px) {
+  .hero-photo-area {
+    width: 105px !important;
+    height: 125px !important;
+    min-width: 105px !important;
+    justify-self: end;
   }
 
-  to {
-    opacity: 1;
-    transform: scale(1);
-  }
-}
-
-.photo-caption {
-  color: #d8a0a0;
-  font-size: 0.65rem;
-  font-weight: 700;
-  letter-spacing: 2px;
-  margin-top: 17px;
-}
-
-/* Elementos decorativos da foto */
-
-.decor {
-  position: absolute;
-  color: #ff8585;
-  pointer-events: none;
-}
-
-.decor-one {
-  font-size: 30px;
-  top: 13px;
-  right: 8px;
-  animation: brilho 3s ease-in-out infinite;
-}
-
-.decor-two {
-  font-size: 24px;
-  bottom: 65px;
-  left: 0;
-  animation: brilho 3s ease-in-out infinite 0.8s;
-}
-
-@keyframes brilho {
-  0%, 100% {
-    opacity: 0.45;
-    transform: scale(0.9);
+  .hero-photo {
+    width: 90px !important;
+    height: 90px !important;
+    min-width: 90px !important;
+    min-height: 90px !important;
+    max-width: 90px !important;
+    max-height: 90px !important;
   }
 
-  50% {
-    opacity: 1;
-    transform: scale(1.15);
+  .photo-caption {
+    font-size: 7px !important;
+    text-align: center;
   }
 }
-
 /* ==============================
    INTERESSES
 ============================== */
