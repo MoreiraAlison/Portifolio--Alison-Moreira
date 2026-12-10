@@ -66,6 +66,7 @@ export default function SobreMim() {
                 <span className="experiencia-area">
                   Tecnologia • Criatividade • Colaboração
                 </span>
+
                 <h3>Programar</h3>
               </div>
 
@@ -90,6 +91,12 @@ export default function SobreMim() {
               como designer, contribuindo com a parte visual
               e criativa das soluções desenvolvidas em equipe.
             </p>
+
+            <img
+              src="/programar.png"
+              alt="Medalhas e credenciais das três edições do Programar"
+              className="experiencia-imagem programar-imagem"
+            />
           </article>
 
           <article className="experiencia-card">
@@ -98,6 +105,7 @@ export default function SobreMim() {
                 <span className="experiencia-area">
                   Sustentabilidade • Educação • Clima
                 </span>
+
                 <h3>Observatório Marista do Clima</h3>
               </div>
 
@@ -132,6 +140,12 @@ export default function SobreMim() {
               da COP30 e um passeio de barco pela região
               amazônica.
             </p>
+
+            <img
+              src="/observatorio.png"
+              alt="Bolsa, credencial e materiais do Observatório Marista do Clima"
+              className="experiencia-imagem observatorio-imagem"
+            />
           </article>
         </section>
 
