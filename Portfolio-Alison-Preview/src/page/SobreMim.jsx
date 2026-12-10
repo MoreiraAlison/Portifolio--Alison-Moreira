@@ -25,8 +25,7 @@ export default function SobreMim() {
         </h1>
 
         <p className="lead">
-          Concluí o Ensino Médio Técnico em Informática para
-          Internet no Marista Escola Social Cascavel. Durante
+          Concluí o Ensino Médio no Marista Escola Social Cascavel. Durante
           essa trajetória, tive a oportunidade de explorar
           diferentes áreas, desenvolver projetos e descobrir
           meu interesse cada vez maior pelo design e pela
