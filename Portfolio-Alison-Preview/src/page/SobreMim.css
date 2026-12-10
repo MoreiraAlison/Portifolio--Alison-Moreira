@@ -101,11 +101,11 @@
   animation: experienciaEntrada 0.7s ease both;
 }
 
-.experiencia-card:nth-of-type(2) {
+.experiencia-card:nth-child(2) {
   animation-delay: 0.15s;
 }
 
-.experiencia-card:nth-of-type(3) {
+.experiencia-card:nth-child(3) {
   animation-delay: 0.28s;
 }
 
@@ -118,7 +118,9 @@
   width: 4px;
   border-radius: 0 5px 5px 0;
   background: #e45b5b;
-  transition: top 0.3s ease, bottom 0.3s ease;
+  transition:
+    top 0.3s ease,
+    bottom 0.3s ease;
 }
 
 .experiencia-card:hover {
@@ -179,6 +181,35 @@
 
 .experiencia-card .muted:last-child {
   margin-bottom: 0;
+}
+
+/* Fotografias das experiências */
+.experiencia-imagem {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-height: 390px;
+  margin-top: 24px;
+  object-fit: contain;
+  border-radius: 12px;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  background: rgba(0, 0, 0, 0.15);
+  transition:
+    transform 0.35s ease,
+    border-color 0.35s ease;
+}
+
+.experiencia-imagem:hover {
+  transform: scale(1.01);
+  border-color: rgba(228, 91, 91, 0.45);
+}
+
+.programar-imagem {
+  max-height: 460px;
+}
+
+.observatorio-imagem {
+  max-height: 350px;
 }
 
 /* Conhecimentos e habilidades */
@@ -300,6 +331,19 @@
 
   .experiencia-card .muted {
     font-size: 0.9rem;
+  }
+
+  .experiencia-imagem {
+    margin-top: 18px;
+    border-radius: 9px;
+  }
+
+  .programar-imagem {
+    max-height: 420px;
+  }
+
+  .observatorio-imagem {
+    max-height: 260px;
   }
 
   .habilidades {
