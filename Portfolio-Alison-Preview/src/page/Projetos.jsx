@@ -22,6 +22,20 @@ const projetos = [
     img: "/mente%20aberta.png",
     to: "/projetos/mente-aberta",
   },
+  {
+    title: "Espaço Seguro",
+    desc: "Protótipo de uma plataforma escolar voltada à prevenção e ao combate ao bullying, com possibilidade de denúncias anônimas ou identificadas e conteúdos educativos.",
+    img: "/espaco-seguro.png",
+    url: "https://www.figma.com/proto/JcKnbAGEfePpmnRGPo6Xkw/Untitled?node-id=1-2&starting-point-node-id=1%3A2",
+    label: "Protótipo • Educação",
+  },
+  {
+    title: "Passaporte para o Futuro",
+    desc: "Protótipo desenvolvido no Ideathon 2026, que propõe conectar estudantes do Ensino Médio a oportunidades de intercâmbio e processos seletivos.",
+    img: "/passaporte-para-o-futuro.png",
+    url: "https://www.figma.com/proto/TN8oIWTX4Hsqz05IwppcCG/ideathon?node-id=2004-23",
+    label: "Ideathon 2026",
+  },
 ];
 
 export default function Projetos() {
@@ -34,8 +48,9 @@ export default function Projetos() {
 
         <p className="lead">
           Uma seleção de trabalhos acadêmicos e experiências
-          de criação. Cada projeto tem sua própria página com
-          contexto e materiais.
+          de criação. Cada projeto apresenta ideias,
+          processos e soluções desenvolvidas ao longo
+          da minha trajetória.
         </p>
 
         <div className="grid projetos-grid">
@@ -61,16 +76,28 @@ export default function Projetos() {
 
                 <p>{projeto.desc}</p>
 
-                <Link to={projeto.to}>
-                  Conhecer projeto →
-                </Link>
+                {projeto.to ? (
+                  <Link to={projeto.to}>
+                    Conhecer projeto →
+                  </Link>
+                ) : (
+                  <a
+                    href={projeto.url}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    Explorar protótipo →
+                  </a>
+                )}
               </div>
             </article>
           ))}
         </div>
       </section>
 
-      <footer>© 2026 Alison Moreira • Portfólio</footer>
+      <footer>
+        © 2026 Alison Moreira • Portfólio
+      </footer>
     </>
   );
 }
